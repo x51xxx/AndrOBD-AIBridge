@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <Preference
+        android:title="@string/open_frame_view_title"
+        android:summary="@string/open_frame_view_summary">
+        <intent
+            android:targetPackage="com.fr3ts0n.androbd.aibridge"
+            android:targetClass="com.fr3ts0n.androbd.aibridge.FrameViewActivity"/>
+    </Preference>
+
+    <PreferenceCategory android:title="@string/cat_collection">
+        <EditTextPreference
+            android:key="pref_window_seconds"
+            android:title="@string/window_seconds_title"
+            android:summary="@string/window_seconds_summary"
+            android:inputType="number"
+            android:defaultValue="60"/>
+        <EditTextPreference
+            android:key="pref_capture_interval"
+            android:title="@string/capture_interval_title"
+            android:summary="@string/capture_interval_summary"
+            android:inputType="number"
+            android:defaultValue="0"/>
+        <EditTextPreference
+            android:key="pref_max_samples"
+            android:title="@string/max_samples_title"
+            android:summary="@string/max_samples_summary"
+            android:inputType="number"
+            android:defaultValue="1200"/>
+        <ListPreference
+            android:key="pref_fuel_type"
+            android:title="@string/fuel_type_title"
+            android:summary="@string/fuel_type_summary"
+            android:entries="@array/fuel_type_entries"
+            android:entryValues="@array/fuel_type_values"
+            android:defaultValue="gasoline"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_report">
+        <!-- entries/values are filled in dynamically from ReportProfiles -->
+        <ListPreference
+            android:key="pref_profile"
+            android:title="@string/profile_title"
+            android:summary="@string/profile_summary"
+            android:defaultValue="overview"/>
+        <ListPreference
+            android:key="pref_detail"
+            android:title="@string/detail_title"
+            android:summary="@string/detail_summary"
+            android:entries="@array/detail_entries"
+            android:entryValues="@array/detail_values"
+            android:defaultValue="profile"/>
+        <EditTextPreference
+            android:key="pref_max_signals"
+            android:title="@string/max_signals_title"
+            android:summary="@string/max_signals_summary"
+            android:inputType="number"
+            android:defaultValue="0"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_sinks">
+        <CheckBoxPreference
+            android:key="pref_sink_clipboard"
+            android:title="@string/sink_clipboard_title"
+            android:summary="@string/sink_clipboard_summary"
+            android:defaultValue="true"/>
+        <CheckBoxPreference
+            android:key="pref_sink_file"
+            android:title="@string/sink_file_title"
+            android:summary="@string/sink_file_summary"
+            android:defaultValue="false"/>
+        <CheckBoxPreference
+            android:key="pref_sink_http"
+            android:title="@string/sink_http_title"
+            android:summary="@string/sink_http_summary"
+            android:defaultValue="false"/>
+        <CheckBoxPreference
+            android:key="pref_sink_mqtt"
+            android:title="@string/sink_mqtt_title"
+            android:summary="@string/sink_mqtt_summary"
+            android:defaultValue="false"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_http">
+        <EditTextPreference
+            android:key="pref_http_url"
+            android:title="@string/http_url_title"
+            android:inputType="textUri"/>
+        <EditTextPreference
+            android:key="pref_http_headers"
+            android:title="@string/http_headers_title"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_mqtt">
+        <EditTextPreference
+            android:key="pref_mqtt_url"
+            android:title="@string/mqtt_url_title"
+            android:inputType="textUri"/>
+        <EditTextPreference
+            android:key="pref_mqtt_topic"
+            android:title="@string/mqtt_topic_title"
+            android:defaultValue="AndrOBD/ai_frame"/>
+        <EditTextPreference
+            android:key="pref_mqtt_username"
+            android:title="@string/mqtt_username_title"/>
+        <EditTextPreference
+            android:key="pref_mqtt_password"
+            android:title="@string/mqtt_password_title"
+            android:inputType="textPassword"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_prompt">
+        <EditTextPreference
+            android:key="pref_prompt_template"
+            android:title="@string/prompt_template_title"
+            android:summary="@string/prompt_template_summary"/>
+    </PreferenceCategory>
+
+</PreferenceScreen>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme to match the AndrOBD plugin look; no AndroidX dependency. -->
+    <style name="AppTheme.Dark" parent="@android:style/Theme.Material"/>
+</resources>

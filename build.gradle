@@ -1,0 +1,16 @@
+// Root build file for the AndrOBD AIBridge project.
+//
+// The project is split into two modules:
+//   :core     pure-Java library (no Android dependencies) holding the data
+//             collection, aggregation and AI-frame serialization logic. It is
+//             unit-testable on a plain JVM.
+//   :aibridge Android plugin APK that hosts the AndrOBD plugin Service and the
+//             output sinks. It depends on :core and on the AndrOBD plugin
+//             framework (com.fr3ts0n.androbd:libplugin via JitPack).
+//
+// Licensed under GPL-3.0-or-later, compatible with the AndrOBD base project.
+
+allprojects {
+    group = 'com.fr3ts0n.androbd.aibridge'
+    version = '0.1.0'
+}

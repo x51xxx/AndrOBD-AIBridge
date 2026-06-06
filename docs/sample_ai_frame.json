@@ -1,0 +1,181 @@
+{
+    "schema": "androbd.ai_frame.v1",
+    "captured_at": "2025-06-06T11:40:35Z",
+    "window_seconds": 60,
+    "profile": "full_snapshot",
+    "detail": "full",
+    "vehicle": {
+        "vin": "JTDKN3DU0A0000001",
+        "protocol": "ISO 15765-4 CAN",
+        "make_model": "Toyota"
+    },
+    "dtc": {
+        "active": [
+            {
+                "code": "P0420",
+                "desc": "Catalyst System Efficiency Below Threshold (Bank 1)",
+                "source": "generic"
+            },
+            {
+                "code": "P0741",
+                "desc": "Torque Converter Clutch Circuit Performance/Stuck Off",
+                "source": "generic"
+            }
+        ],
+        "pending": []
+    },
+    "signals": {
+        "fuel": {
+            "STFT_B1": {
+                "last": 4,
+                "min": 4,
+                "max": 5,
+                "mean": 4.4,
+                "unit": "%",
+                "n": 5,
+                "samples": [
+                    4,
+                    5,
+                    4,
+                    5,
+                    4
+                ]
+            },
+            "FUEL_RATE": {
+                "last": 5.92,
+                "min": 5.92,
+                "max": 7.23,
+                "mean": 6.38,
+                "slope": -0.03,
+                "unit": "L/h",
+                "n": 5,
+                "samples": [
+                    5.92,
+                    6.57,
+                    7.23,
+                    6.25,
+                    5.92
+                ]
+            },
+            "FUEL_ECONOMY": {
+                "last": 6.5,
+                "min": 6.5,
+                "max": 7.95,
+                "mean": 7.01,
+                "slope": -0.04,
+                "unit": "L/100km",
+                "n": 5,
+                "samples": [
+                    6.5,
+                    7.22,
+                    7.95,
+                    6.86,
+                    6.5
+                ]
+            },
+            "LTFT_B1": {
+                "last": 6,
+                "min": 6,
+                "max": 7,
+                "mean": 6.2,
+                "unit": "%",
+                "n": 5,
+                "samples": [
+                    6,
+                    6,
+                    7,
+                    6,
+                    6
+                ]
+            }
+        },
+        "engine": {
+            "MAF": {
+                "last": 18,
+                "min": 18,
+                "max": 22,
+                "mean": 19.4,
+                "slope": -0.1,
+                "unit": "g/s",
+                "n": 5,
+                "samples": [
+                    18,
+                    20,
+                    22,
+                    19,
+                    18
+                ]
+            },
+            "RPM": {
+                "last": 2050,
+                "min": 2050,
+                "max": 2300,
+                "mean": 2160,
+                "slope": -15,
+                "unit": "rpm",
+                "n": 5,
+                "samples": [
+                    2100,
+                    2200,
+                    2300,
+                    2150,
+                    2050
+                ]
+            },
+            "SPEED": {
+                "last": 91,
+                "min": 90,
+                "max": 95,
+                "mean": 92.2,
+                "slope": 0.3,
+                "unit": "km/h",
+                "n": 5,
+                "samples": [
+                    90,
+                    92,
+                    95,
+                    93,
+                    91
+                ]
+            },
+            "ECT": {
+                "last": 92,
+                "min": 89,
+                "max": 92,
+                "mean": 90.6,
+                "slope": 0.7,
+                "unit": "degC",
+                "n": 5,
+                "samples": [
+                    89,
+                    90,
+                    91,
+                    91,
+                    92
+                ]
+            }
+        },
+        "transmission": {
+            "TRANS_LINE_PRESS": {
+                "last": 855,
+                "min": 850,
+                "max": 870,
+                "mean": 860,
+                "slope": 1.5,
+                "unit": "kPa",
+                "n": 5,
+                "samples": [
+                    850,
+                    860,
+                    870,
+                    865,
+                    855
+                ]
+            }
+        }
+    },
+    "notes": [
+        "[warn] fuel trim b1 elevated (10.6%); running lean - watch for vacuum leak / MAF drift",
+        "[warn] catalyst efficiency code P0420 present; downstream O2 indicates a degraded converter"
+    ]
+}

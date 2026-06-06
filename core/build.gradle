@@ -1,0 +1,26 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    // Keep bytecode compatible with the Android plugin module (Java 8 source
+    // level is what AndrOBD / its plugins target). Toolchain may be newer.
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+    }
+}
