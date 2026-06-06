@@ -119,27 +119,40 @@ sinks.
 
 ## Building & testing
 
-### Core (here, no Android SDK required)
+Full step-by-step build, install and **ELM327-emulator** verification (M0/M1)
+are in **[`docs/BUILD.md`](docs/BUILD.md)**. Quick reference:
+
+### Core (no Android SDK required)
 
 ```bash
-# JVM unit tests for all collection / aggregation / diagnostics / serialization
-gradle -p core test            # on a machine with a normal (non-Android) setup
+./gradlew :core:test
 ```
 
-In this repository the `:core` tests are also runnable standalone with the JUnit
-console (see commit notes): all 27 tests cover parsing, windowing, token budget,
-detail levels, every diagnostic scenario, and end-to-end frame serialization.
+Runs all pure-JVM unit tests (40): parsing, windowing, token budget, detail
+levels, every diagnostic scenario, computed fuel signals, DTC catalog, table
+rendering and end-to-end frame serialization. `:core` can also be built with the
+JUnit console standalone when no Gradle/Android setup is available
+(see `docs/BUILD.md`).
 
 ### Plugin APK (requires Android SDK)
 
 ```bash
-./gradlew :aibridge:assembleDebug
+./gradlew :aibridge:assembleDebug   # -> aibridge/build/outputs/apk/debug/
 ```
 
 The `:aibridge` module depends on the AndrOBD plugin framework
-(`com.github.fr3ts0n:AndrOBD-libplugin` via JitPack — pin a tag for reproducible
-builds) and on the Paho MQTT client. Install the APK alongside AndrOBD; the host
-discovers it via the `IDENTIFY` broadcast and lists it under plugins.
+(`com.github.fr3ts0n:AndrOBD-libplugin` via JitPack — pin a commit/tag for
+reproducible builds) and on the Paho MQTT client. Install the APK alongside
+AndrOBD; the host discovers it via the `IDENTIFY` broadcast and lists it under
+plugins.
+
+### Try it without a car
+
+Run [Ircama/ELM327-emulator](https://github.com/Ircama/ELM327-emulator)
+(`elm -n 35000`), point AndrOBD's network adapter at it (`10.0.2.2:35000` from an
+AVD), connect, then trigger the plugin and paste the clipboard. Details in
+[`docs/BUILD.md`](docs/BUILD.md).
+
 
 ## How it plugs into AndrOBD
 
