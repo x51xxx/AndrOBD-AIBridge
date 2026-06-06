@@ -1,0 +1,82 @@
+{
+    "schema": "androbd.ai_frame.v1",
+    "captured_at": "2025-06-06T11:40:35Z",
+    "window_seconds": 60,
+    "profile": "fuel_system",
+    "detail": "extended",
+    "vehicle": {
+        "vin": "WVWZZZ1KZAW000001",
+        "protocol": "ISO 15765-4 CAN"
+    },
+    "dtc": {
+        "active": [
+            {
+                "code": "P0301",
+                "desc": "Cylinder 1 Misfire Detected",
+                "source": "generic"
+            }
+        ],
+        "pending": [],
+        "freeze_frame": {
+            "RPM": 2450,
+            "SPEED": 60,
+            "ECT": 92
+        }
+    },
+    "signals": {
+        "fuel": {
+            "FUEL_RATE": {
+                "last": 1.2,
+                "min": 0.7,
+                "max": 9.4,
+                "mean": 3.64,
+                "slope": 0.23,
+                "unit": "L/h",
+                "n": 5
+            },
+            "STFT_B1": {
+                "last": 6,
+                "min": 5,
+                "max": 8,
+                "mean": 6.4,
+                "slope": 0.1,
+                "unit": "%",
+                "n": 5
+            },
+            "LTFT_B1": {
+                "last": 13,
+                "min": 12,
+                "max": 14,
+                "mean": 13,
+                "slope": 0.3,
+                "unit": "%",
+                "n": 5
+            }
+        },
+        "engine": {
+            "RPM": {
+                "last": 900,
+                "min": 820,
+                "max": 2100,
+                "mean": 1414,
+                "slope": 51,
+                "unit": "rpm",
+                "n": 5
+            },
+            "ECT": {
+                "last": 92,
+                "min": 60,
+                "max": 92,
+                "mean": 81.2,
+                "slope": 8,
+                "unit": "degC",
+                "n": 5
+            }
+        }
+    },
+    "notes": [
+        "[critical] fuel trim b1 high (19.4%); strong lean condition - check for vacuum/intake leak, MAF, or weak fuel delivery",
+        "[warn] system voltage 12.8 V is low for a running engine (expect 13.5-14.8 V) - possible weak charging",
+        "[warn] misfire detected (P0301, cylinder 1); check ignition, injector and compression"
+    ]
+}

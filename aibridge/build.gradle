@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fr3ts0n.androbd.aibridge'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.fr3ts0n.androbd.aibridge'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName project.version
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation project(':core')
+
+    // AndrOBD plugin framework (abstract Plugin / PluginInfo / PluginReceiver).
+    // JitPack builds it straight from the upstream repo; pin to a tag/commit
+    // for reproducible builds. Alternatively add it as a git submodule module.
+    implementation 'com.github.fr3ts0n:AndrOBD-libplugin:master-SNAPSHOT'
+
+    // Optional MQTT sink (same client the reference MqttPublisher uses).
+    implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
+}

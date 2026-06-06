@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AndrOBD AIBridge</string>
+
+    <!-- Categories -->
+    <string name="cat_collection">Data collection</string>
+    <string name="cat_report">Report profile</string>
+    <string name="cat_sinks">Output sinks</string>
+    <string name="cat_http">HTTP sink</string>
+    <string name="cat_mqtt">MQTT sink</string>
+    <string name="cat_prompt">Prompt</string>
+
+    <!-- Collection -->
+    <string name="window_seconds_title">Window length (seconds)</string>
+    <string name="window_seconds_summary">Sliding window aggregated into each frame</string>
+    <string name="capture_interval_title">Capture interval (seconds)</string>
+    <string name="capture_interval_summary">0 = manual trigger only; &gt;0 = generate frames periodically</string>
+    <string name="max_samples_title">Max samples per signal</string>
+    <string name="max_samples_summary">Memory cap for the ring buffer (drop oldest)</string>
+
+    <!-- Report -->
+    <string name="profile_title">Report profile</string>
+    <string name="profile_summary">What to collect and at which detail level</string>
+    <string name="detail_title">Detail level override</string>
+    <string name="detail_summary">Override the profile detail (samples = most data)</string>
+    <string name="max_signals_title">Max signals (token budget)</string>
+    <string name="max_signals_summary">0 = keep profile default; otherwise top-N by relevance</string>
+
+    <!-- Sinks -->
+    <string name="sink_clipboard_title">Clipboard</string>
+    <string name="sink_clipboard_summary">Copy the frame to the clipboard</string>
+    <string name="sink_file_title">File</string>
+    <string name="sink_file_summary">Write JSON to app files /ai/</string>
+    <string name="sink_http_title">HTTP POST</string>
+    <string name="sink_http_summary">POST the frame to an agent endpoint</string>
+    <string name="sink_mqtt_title">MQTT</string>
+    <string name="sink_mqtt_summary">Publish the frame to an MQTT topic</string>
+
+    <string name="http_url_title">HTTP URL</string>
+    <string name="http_headers_title">HTTP headers (K:V;K:V)</string>
+    <string name="mqtt_url_title">MQTT URL (tcp://host:1883)</string>
+    <string name="mqtt_topic_title">MQTT topic</string>
+    <string name="mqtt_username_title">MQTT username</string>
+    <string name="mqtt_password_title">MQTT password</string>
+
+    <string name="prompt_template_title">Prompt template</string>
+    <string name="prompt_template_summary">Optional; {frame} is replaced with the JSON</string>
+
+    <!-- Detail override list -->
+    <string-array name="detail_entries">
+        <item>Use profile default</item>
+        <item>Minimal (last only)</item>
+        <item>Standard (last/min/max/mean)</item>
+        <item>Extended (+ trend)</item>
+        <item>Full (+ raw samples)</item>
+    </string-array>
+    <string-array name="detail_values">
+        <item>profile</item>
+        <item>minimal</item>
+        <item>standard</item>
+        <item>extended</item>
+        <item>full</item>
+    </string-array>
+</resources>
