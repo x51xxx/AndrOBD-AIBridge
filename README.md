@@ -95,6 +95,16 @@ documented in `docs/diagnostic-scenarios.md`.
   (`KEY|group|unit|aliases`), and unmatched signals are grouped heuristically.
   See `docs/custom-signals.example.txt`.
 
+## Table view & export (M4)
+
+The plugin includes a built-in **table view** (`FrameViewActivity`) that renders
+the current frame as `Description | Value | Unit | min | max | mean`, with
+**Generate**, **Copy frame** (clipboard), **Export JSON** and **Export CSV**
+actions. The table, clipboard and exports are produced by the same
+`FrameTable` / `AiFrameSerializer` used by the sinks, so they never diverge from
+the JSON frame. Open it from the plugin's settings ("Table view / export") or
+its launcher icon.
+
 ## Output sinks (spec 6.5)
 
 Configurable, at least one enabled:

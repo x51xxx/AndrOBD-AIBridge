@@ -46,6 +46,9 @@ public class AiBridgePlugin
             "GPLV3+",
             "https://github.com/x51xxx/androbd-aibridge");
 
+    /** Live instance, so the table-view activity can capture on demand. */
+    private static volatile AiBridgePlugin instance;
+
     private SharedPreferences prefs;
     private volatile AiBridgeConfig config = new AiBridgeConfig();
     private DataCollector collector;
@@ -100,6 +103,7 @@ public class AiBridgePlugin
         collector.setFuelModel(config.fuelAfr, config.fuelDensityGramPerL);
         frameBuilder = new AiFrameBuilder();
         prefs.registerOnSharedPreferenceChangeListener(this);
+        instance = this;
         captureThread.start();
         Log.i(TAG, "created, profile=" + config.profile.id());
     }
@@ -109,9 +113,13 @@ public class AiBridgePlugin
     {
         running = false;
         captureThread.interrupt();
+        if (instance == this) instance = null;
         if (prefs != null) prefs.unregisterOnSharedPreferenceChangeListener(this);
         super.onDestroy();
     }
+
+    /** Running plugin instance, or {@code null} if the service is not active. */
+    static AiBridgePlugin peek() { return instance; }
 
     @Override
     public PluginInfo getPluginInfo()
@@ -144,17 +152,29 @@ public class AiBridgePlugin
     @Override
     public void performAction()
     {
-        if (collector == null) return;
+        AiFrame frame = buildFrame();
+        if (frame == null) return;
+        sinks.dispatch(getApplicationContext(), frame, config);
+        Log.i(TAG, "frame built: " + frame.signalCount() + " signals, "
+                + frame.notes.size() + " notes");
+    }
+
+    /** Build the current frame, store it for the UI, and return it. */
+    AiFrame buildFrame()
+    {
+        if (collector == null) return null;
         AiFrame frame = frameBuilder.build(
                 collector, config,
                 vehicle.isEmpty() ? null : vehicle,
                 dtcScanner.activeDtcs(),
                 null,   // pending DTCs: not separable from the stream (best-effort)
                 null);  // freeze-frame: not exposed via the plugin stream
-        sinks.dispatch(getApplicationContext(), frame, config);
-        Log.i(TAG, "frame built: " + frame.signalCount() + " signals, "
-                + frame.notes.size() + " notes");
+        FrameStore.set(frame);
+        return frame;
     }
+
+    /** Active config (for UI rendering: rounding, prompt template). */
+    AiBridgeConfig currentConfig() { return config; }
 
     // --- ConfigurationHandler ------------------------------------------------
 

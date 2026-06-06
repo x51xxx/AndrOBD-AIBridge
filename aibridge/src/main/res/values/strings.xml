@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AndrOBD AIBridge</string>
+    <string name="frame_view_label">AndrOBD AI frame</string>
+    <string name="open_frame_view_title">Table view / export</string>
+    <string name="open_frame_view_summary">Show the current frame as a table; copy or export it</string>
 
     <!-- Categories -->
     <string name="cat_collection">Data collection</string>

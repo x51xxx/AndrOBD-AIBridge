@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <Preference
+        android:title="@string/open_frame_view_title"
+        android:summary="@string/open_frame_view_summary">
+        <intent
+            android:targetPackage="com.fr3ts0n.androbd.aibridge"
+            android:targetClass="com.fr3ts0n.androbd.aibridge.FrameViewActivity"/>
+    </Preference>
+
     <PreferenceCategory android:title="@string/cat_collection">
         <EditTextPreference
             android:key="pref_window_seconds"

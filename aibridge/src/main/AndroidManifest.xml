@@ -43,6 +43,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Table view + Copy/Export, also launchable on its own. -->
+        <activity
+            android:name=".FrameViewActivity"
+            android:exported="true"
+            android:label="@string/frame_view_label">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
     </application>
 
 </manifest>
