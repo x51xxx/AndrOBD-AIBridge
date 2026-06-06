@@ -1,0 +1,35 @@
+# AndrOBD AIBridge - custom signal definitions (example)
+#
+# Map proprietary / per-make data items (e.g. from an OBDb signal set or your
+# own custom AndrOBD PID definitions) to a stable canonical key, a signal group
+# and an ASCII unit, so they appear cleanly grouped in the AI frame.
+#
+# Copy this file to:  <app-files>/custom/aibridge_signals.txt
+# (AndrOBD app data directory; same place AndrOBD keeps its /custom/ PID files)
+#
+# Format, one definition per line:
+#   KEY|group|unit|alias1,alias2,...
+#
+#   KEY      stable canonical name shown in the frame (ASCII, no spaces)
+#   group    one of: engine, fuel, transmission, electrical, emissions, other
+#   unit     ASCII unit string (use degC, not the degree symbol)
+#   aliases  comma-separated mnemonics/descriptions to match (case/separator
+#            insensitive); if omitted, KEY itself is used as the only alias
+#
+# Lines starting with '#' are comments.
+
+# --- Transmission (UDS 0x22 proprietary, per make) -----------------------
+TRANS_INPUT_RPM|transmission|rpm|INPUT_SHAFT_SPEED,TURBINE_SPEED
+TRANS_OUTPUT_RPM|transmission|rpm|OUTPUT_SHAFT_SPEED
+TRANS_LINE_PRESS|transmission|kPa|LINE_PRESSURE,TRANS_LINE_PRESSURE
+TCC_SLIP|transmission|rpm|TORQUE_CONVERTER_SLIP,TCC_SLIP
+CURRENT_GEAR|transmission||GEAR,SELECTED_GEAR
+
+# --- Injection (proprietary) ---------------------------------------------
+INJ_PULSE_WIDTH|fuel|ms|INJECTOR_PULSE_WIDTH,INJ_PW
+RAIL_PRESS_DESIRED|fuel|bar|DESIRED_RAIL_PRESSURE
+RAIL_PRESS_ACTUAL|fuel|bar|ACTUAL_RAIL_PRESSURE
+
+# --- Forced induction ----------------------------------------------------
+BOOST_PRESSURE|engine|kPa|BOOST,CHARGE_AIR_PRESSURE
+WASTEGATE_DUTY|engine|%|WASTEGATE,WG_DUTY

@@ -18,6 +18,7 @@ final class ConfigStore
     static final String WINDOW_SECONDS    = "pref_window_seconds";
     static final String CAPTURE_INTERVAL  = "pref_capture_interval";
     static final String MAX_SAMPLES       = "pref_max_samples";
+    static final String FUEL_TYPE         = "pref_fuel_type"; // gasoline/diesel/lpg
     // Report
     static final String PROFILE           = "pref_profile";
     static final String DETAIL_OVERRIDE   = "pref_detail";      // "profile" = keep
@@ -43,6 +44,7 @@ final class ConfigStore
         c.windowSeconds = parseInt(p, WINDOW_SECONDS, 60);
         c.captureIntervalSeconds = parseInt(p, CAPTURE_INTERVAL, 0);
         c.maxSamplesPerSignal = parseInt(p, MAX_SAMPLES, 1200);
+        applyFuelModel(c, p.getString(FUEL_TYPE, "gasoline"));
 
         ReportProfile profile = ReportProfiles.byId(p.getString(PROFILE, ReportProfiles.defaultProfile().id()));
         profile = applyOverrides(p, profile);
@@ -78,6 +80,18 @@ final class ConfigStore
         if (changeDetail) b.detail(DetailLevel.fromId(detail, base.detail()));
         if (maxSignals > 0) b.maxSignals(maxSignals);
         return b.build();
+    }
+
+    /** Approximate stoichiometric AFR and fuel density per fuel type (spec S2). */
+    private static void applyFuelModel(AiBridgeConfig c, String fuelType)
+    {
+        String t = fuelType == null ? "gasoline" : fuelType.trim().toLowerCase();
+        switch (t)
+        {
+            case "diesel": c.fuelAfr = 14.5; c.fuelDensityGramPerL = 832.0; break;
+            case "lpg":    c.fuelAfr = 15.5; c.fuelDensityGramPerL = 535.0; break;
+            default:       c.fuelAfr = 14.7; c.fuelDensityGramPerL = 745.0; break; // gasoline
+        }
     }
 
     private static void put(AiBridgeConfig c, String k, String v)

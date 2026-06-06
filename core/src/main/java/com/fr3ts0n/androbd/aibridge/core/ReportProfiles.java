@@ -48,8 +48,9 @@ public final class ReportProfiles
             .description("Fuel trims, O2, MAF/MAP, load and rpm for lean/rich and "
                     + "vacuum-leak analysis")
             .groups(SignalGroup.FUEL, SignalGroup.EMISSIONS, SignalGroup.ENGINE)
-            .signalKeys(STFT_B1, LTFT_B1, STFT_B2, LTFT_B2, FUEL_RATE, FUEL_PRESS,
-                    O2_B1S1, O2_B1S2, MAF, MAP, ENGINE_LOAD, RPM, ECT, THROTTLE)
+            .signalKeys(STFT_B1, LTFT_B1, STFT_B2, LTFT_B2, FUEL_RATE, FUEL_ECONOMY,
+                    FUEL_PRESS, FUEL_RAIL_PRESS, CMD_EQUIV, O2_B1S1, O2_B1S2,
+                    MAF, MAP, ENGINE_LOAD, RPM, ECT, THROTTLE, SPEED)
             .detail(DetailLevel.EXTENDED)
             .build();
 
@@ -77,7 +78,8 @@ public final class ReportProfiles
             .builder("transmission", "Transmission")
             .description("Transmission temperature and related load/speed signals")
             .groups(SignalGroup.TRANSMISSION, SignalGroup.ENGINE)
-            .signalKeys(TRANS_TEMP, RPM, SPEED, ENGINE_LOAD, ECT)
+            .signalKeys(TRANS_TEMP, GEAR, TURBINE_RPM, OUTPUT_RPM, TCC_DUTY,
+                    RPM, SPEED, ENGINE_LOAD, ECT)
             .detail(DetailLevel.EXTENDED)
             .build();
 

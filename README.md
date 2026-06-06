@@ -83,6 +83,18 @@ and vacuum-leak detection, engine overheating, transmission overheat, charging
 under/overcharge, catalyst efficiency, and misfire. Thresholds and rationale are
 documented in `docs/diagnostic-scenarios.md`.
 
+## Data coverage (M3)
+
+- **Extended DTC descriptions** — local catalog of common generic/transmission
+  codes plus SAE J2012 structural decoding, so bare codes carry meaning.
+- **Computed fuel consumption** — `FUEL_RATE` derived from MAF (gasoline/diesel/
+  LPG model) when the PID is absent, plus `FUEL_ECONOMY` (L/100km) from rate and
+  speed.
+- **Custom / per-make signals** — an extensible catalog loads OBDb-style
+  definitions from `<app-files>/custom/aibridge_signals.txt`
+  (`KEY|group|unit|aliases`), and unmatched signals are grouped heuristically.
+  See `docs/custom-signals.example.txt`.
+
 ## Output sinks (spec 6.5)
 
 Configurable, at least one enabled:

@@ -29,6 +29,14 @@ public final class DataCollector
     private final Map<String, String> rawToKey = new LinkedHashMap<>();
     /** canonical key -> last textual value (for non-numeric items, e.g. VIN) */
     private final Map<String, String> lastText = new LinkedHashMap<>();
+    /** canonical key -> last numeric value (inputs for derived signals) */
+    private final Map<String, Double> lastValue = new LinkedHashMap<>();
+
+    // Fuel model for the computed fuel-rate item (default: gasoline).
+    private double stoichAfr = 14.7;        // stoichiometric air/fuel ratio
+    private double fuelDensityGramPerL = 745.0; // g/L
+    /** True once the host provides a real FUEL_RATE (then we don't derive it). */
+    private boolean fuelRateFromHost = false;
 
     public DataCollector(long windowSeconds, int maxSamplesPerSignal)
     {
@@ -62,6 +70,20 @@ public final class DataCollector
     }
 
     /**
+     * Configure the fuel model used to compute {@code FUEL_RATE} from MAF when
+     * the vehicle does not report fuel rate directly (spec S2). Defaults to
+     * gasoline (AFR 14.7, density 745 g/L); diesel is ~14.5 / ~832 g/L.
+     */
+    public void setFuelModel(double stoichAfr, double fuelDensityGramPerL)
+    {
+        synchronized (lock)
+        {
+            if (stoichAfr > 0) this.stoichAfr = stoichAfr;
+            if (fuelDensityGramPerL > 0) this.fuelDensityGramPerL = fuelDensityGramPerL;
+        }
+    }
+
+    /**
      * Handle a host {@code DATALIST}: CSV lines of
      * {@code mnemonic;description;value;units} (one item per line). Builds /
      * refreshes the signal registry.
@@ -88,7 +110,7 @@ public final class DataCollector
                 if (!Double.isNaN(v))
                 {
                     String key = rawToKey.get(normalizeName(name));
-                    if (key != null) windows.get(key).add(clock.nowMs(), v);
+                    if (key != null) recordSample(key, v, clock.nowMs());
                 }
             }
         }
@@ -115,18 +137,29 @@ public final class DataCollector
             double v = Numbers.parseLeadingNumber(value);
             if (!Double.isNaN(v))
             {
-                windows.get(key).add(clock.nowMs(), v);
+                recordSample(key, v, clock.nowMs());
             }
         }
+    }
+
+    /** Add a sample, remember the latest value, and refresh derived signals. */
+    private void recordSample(String key, double v, long now)
+    {
+        windows.get(key).add(now, v);
+        lastValue.put(key, v);
+        updateDerived(key, now);
     }
 
     private void register(String rawName, String description, String units)
     {
         SignalCatalog.CanonicalSignal sig = SignalCatalog.resolve(rawName, description);
         String key = (sig != null) ? sig.key : rawName;
-        SignalGroup group = (sig != null) ? sig.group : SignalGroup.OTHER;
+        SignalGroup group = (sig != null) ? sig.group
+                                          : SignalCatalog.groupFor(rawName, description);
         String unit = SignalCatalog.normalizeUnit(units);
         if (unit.isEmpty() && sig != null) unit = sig.unit;
+
+        if (SignalCatalog.FUEL_RATE.equals(key)) fuelRateFromHost = true;
 
         descriptors.put(key, new SignalDescriptor(key, rawName, description, unit, group));
         rawToKey.put(normalizeName(rawName), key);
@@ -134,6 +167,60 @@ public final class DataCollector
         {
             windows.put(key, new SignalWindow(windowMs, maxSamplesPerSignal));
         }
+    }
+
+    // --- Derived signals (spec S2: fuel consumption) -------------------------
+
+    /**
+     * Recompute derived signals affected by a change to {@code key}:
+     * {@code FUEL_RATE} from MAF (when the vehicle lacks the fuel-rate PID) and
+     * {@code FUEL_ECONOMY} (L/100km) from fuel rate + speed.
+     */
+    private void updateDerived(String key, long now)
+    {
+        boolean fuelRateDerived = false;
+        if (SignalCatalog.MAF.equals(key) && !fuelRateFromHost)
+        {
+            Double maf = lastValue.get(SignalCatalog.MAF); // g/s
+            if (maf != null && maf >= 0)
+            {
+                // fuel mass flow = MAF / AFR (g/s) -> L/h via density
+                double fuelRate = (maf / stoichAfr) * 3600.0 / fuelDensityGramPerL;
+                addDerivedSample(SignalCatalog.FUEL_RATE, fuelRate, now);
+                fuelRateDerived = true;
+            }
+        }
+        if (fuelRateDerived
+                || SignalCatalog.FUEL_RATE.equals(key)
+                || SignalCatalog.SPEED.equals(key))
+        {
+            computeEconomy(now);
+        }
+    }
+
+    private void computeEconomy(long now)
+    {
+        Double rate = lastValue.get(SignalCatalog.FUEL_RATE);  // L/h
+        Double speed = lastValue.get(SignalCatalog.SPEED);     // km/h
+        if (rate == null || speed == null || rate < 0) return;
+        if (speed < 3.0) return; // economy undefined at standstill / idle
+        double economy = rate / speed * 100.0; // L/100km
+        addDerivedSample(SignalCatalog.FUEL_ECONOMY, economy, now);
+    }
+
+    private void addDerivedSample(String key, double value, long now)
+    {
+        if (!descriptors.containsKey(key))
+        {
+            SignalCatalog.CanonicalSignal def = SignalCatalog.byKey(key);
+            SignalGroup group = def != null ? def.group : SignalGroup.OTHER;
+            String unit = def != null ? def.unit : "";
+            descriptors.put(key, new SignalDescriptor(key, key, "computed", unit, group));
+            rawToKey.put(normalizeName(key), key);
+            windows.put(key, new SignalWindow(windowMs, maxSamplesPerSignal));
+        }
+        windows.get(key).add(now, value);
+        lastValue.put(key, value);
     }
 
     /** Latest textual value for a canonical key (e.g. VIN), or {@code null}. */

@@ -21,6 +21,10 @@ public final class AiBridgeConfig
     public int maxSamplesPerSignal = 1200;   // memory cap (drop-oldest)
     public int captureIntervalSeconds = 0;   // 0 = manual trigger only
 
+    // Fuel model for the computed fuel-rate item (spec S2). Default: gasoline.
+    public double fuelAfr = 14.7;
+    public double fuelDensityGramPerL = 745.0;
+
     // What/how to report
     public ReportProfile profile = ReportProfiles.defaultProfile();
 

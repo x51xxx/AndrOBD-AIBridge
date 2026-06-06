@@ -17,6 +17,8 @@
     <string name="capture_interval_summary">0 = manual trigger only; &gt;0 = generate frames periodically</string>
     <string name="max_samples_title">Max samples per signal</string>
     <string name="max_samples_summary">Memory cap for the ring buffer (drop oldest)</string>
+    <string name="fuel_type_title">Fuel type</string>
+    <string name="fuel_type_summary">Used to compute fuel rate from MAF when the PID is unavailable</string>
 
     <!-- Report -->
     <string name="profile_title">Report profile</string>
@@ -45,6 +47,18 @@
 
     <string name="prompt_template_title">Prompt template</string>
     <string name="prompt_template_summary">Optional; {frame} is replaced with the JSON</string>
+
+    <!-- Fuel type list -->
+    <string-array name="fuel_type_entries">
+        <item>Gasoline</item>
+        <item>Diesel</item>
+        <item>LPG</item>
+    </string-array>
+    <string-array name="fuel_type_values">
+        <item>gasoline</item>
+        <item>diesel</item>
+        <item>lpg</item>
+    </string-array>
 
     <!-- Detail override list -->
     <string-array name="detail_entries">

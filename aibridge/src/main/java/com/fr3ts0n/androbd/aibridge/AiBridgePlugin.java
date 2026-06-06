@@ -9,11 +9,13 @@ import com.fr3ts0n.androbd.aibridge.core.AiBridgeConfig;
 import com.fr3ts0n.androbd.aibridge.core.AiFrame;
 import com.fr3ts0n.androbd.aibridge.core.AiFrameBuilder;
 import com.fr3ts0n.androbd.aibridge.core.DataCollector;
+import com.fr3ts0n.androbd.aibridge.core.SignalCatalog;
 import com.fr3ts0n.androbd.aibridge.core.VehicleInfo;
 import com.fr3ts0n.androbd.aibridge.sink.SinkManager;
 import com.fr3ts0n.androbd.plugin.Plugin;
 import com.fr3ts0n.androbd.plugin.PluginInfo;
 
+import java.io.File;
 import java.util.Locale;
 
 /**
@@ -91,8 +93,11 @@ public class AiBridgePlugin
         super.onCreate();
         prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
         config = ConfigStore.load(prefs);
+        // Load any custom OBDb / per-make signal definitions (spec S3/S5, AC11).
+        loadCustomSignalDefinitions();
         collector = new DataCollector(config.effectiveWindowSeconds(),
                 config.maxSamplesPerSignal);
+        collector.setFuelModel(config.fuelAfr, config.fuelDensityGramPerL);
         frameBuilder = new AiFrameBuilder();
         prefs.registerOnSharedPreferenceChangeListener(this);
         captureThread.start();
@@ -171,8 +176,37 @@ public class AiBridgePlugin
         {
             collector.setWindowSeconds(config.effectiveWindowSeconds());
             collector.setMaxSamplesPerSignal(config.maxSamplesPerSignal);
+            collector.setFuelModel(config.fuelAfr, config.fuelDensityGramPerL);
         }
         Log.i(TAG, "config reloaded, profile=" + config.profile.id()
                 + ", interval=" + config.captureIntervalSeconds + "s");
+    }
+
+    /**
+     * Load custom signal definitions from {@code <app-files>/custom/aibridge_signals.txt}
+     * (OBDb / per-make sets) into the catalog, so proprietary injection /
+     * transmission PIDs resolve to a stable key, group and unit (spec S3/S5).
+     * Format: {@code KEY|group|unit|alias1,alias2,...} per line; '#' = comment.
+     */
+    private void loadCustomSignalDefinitions()
+    {
+        try
+        {
+            File f = new File(new File(getExternalFilesDir(null), "custom"),
+                    "aibridge_signals.txt");
+            if (!f.exists()) return;
+            byte[] buf = new byte[(int) f.length()];
+            try (java.io.FileInputStream in = new java.io.FileInputStream(f))
+            {
+                int read = in.read(buf);
+                if (read <= 0) return;
+            }
+            int n = SignalCatalog.loadDefinitions(new String(buf, "UTF-8"));
+            Log.i(TAG, "loaded " + n + " custom signal definitions");
+        }
+        catch (Exception ex)
+        {
+            Log.w(TAG, "failed to load custom signal definitions", ex);
+        }
     }
 }

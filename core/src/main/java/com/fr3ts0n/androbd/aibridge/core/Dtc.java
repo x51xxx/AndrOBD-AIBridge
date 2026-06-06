@@ -24,8 +24,18 @@ public final class Dtc
     public Dtc(String code, String description, Source source)
     {
         this.code = code == null ? "" : code.trim().toUpperCase(Locale.ROOT);
-        this.description = description == null ? "" : description;
+        // Fall back to the local DTC catalog when no description is supplied,
+        // so a bare code (e.g. read from the stream) still carries meaning.
+        String desc = (description == null || description.trim().isEmpty())
+                ? DtcCatalog.describe(this.code) : description.trim();
+        this.description = desc;
         this.source = source;
+    }
+
+    /** Build a DTC from a bare code, describing it via the local catalog. */
+    public static Dtc of(String code)
+    {
+        return new Dtc(code, null);
     }
 
     /**

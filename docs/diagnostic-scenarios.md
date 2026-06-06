@@ -87,7 +87,35 @@ come from standard automotive OBD-II diagnostic practice.
 
 ---
 
-## 3. Sources
+## 3. Data coverage (M3)
+
+### 3.1 Extended DTC descriptions (`DtcCatalog`, S1/S4)
+A bare code read from the stream is described locally: a curated map of the most
+common generic powertrain **and transmission** codes (misfire, fuel system,
+catalyst, O2, EGR/EVAP, `P07xx` transmission), plus an **SAE J2012 structural
+decoder** that still gives any uncurated `P/C/B/U` code a meaningful subsystem
+description (e.g. `P0387` → *"powertrain - ignition system or misfire
+(generic)"*). Manufacturer-specific codes (second digit `1`) are flagged.
+
+### 3.2 Computed fuel consumption (S2/AC10)
+When the vehicle does not expose the fuel-rate PID, AIBridge **computes**
+`FUEL_RATE` (L/h) from MAF and the configured fuel model
+(`fuel_mass = MAF / AFR`, then volume via fuel density; gasoline/diesel/LPG
+presets). It also derives `FUEL_ECONOMY` (L/100km) from fuel rate and speed
+(suppressed below ~3 km/h). A host-provided fuel-rate PID always takes
+precedence over the computed one.
+
+### 3.3 Custom signal definitions (S3/S5, AC11)
+Proprietary injection / transmission PIDs (defined in AndrOBD's `/custom/` PID
+files and streamed to the plugin) are mapped to stable keys, groups and units
+via an **extensible catalog**. Definitions load at runtime from
+`<app-files>/custom/aibridge_signals.txt`
+(`KEY|group|unit|aliases`, see `docs/custom-signals.example.txt`) — no
+recompilation. Unmatched signals are still grouped **heuristically** by keyword
+(e.g. anything mentioning *clutch/gear/ATF* → `transmission`), so even undeclared
+custom items land in a sensible group instead of `other`.
+
+## 4. Sources
 
 Thresholds and heuristics above are consolidated from public automotive
 diagnostic references on fuel-trim interpretation, catalyst/O2 diagnostics,
